@@ -11,7 +11,7 @@ on:
       model:
         description: "Ollama model (small ones only, runner is CPU-only)"
         required: true
-        default: "qwen2.5:0.5b"
+        default: "qwen3:1.7b"
 
 permissions:
   contents: read
