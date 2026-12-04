@@ -7,7 +7,7 @@ on:
       prompt:
         description: "Prompt to send to the model"
         required: true
-        default: "How many times does the letter 'n' appear in 'Benjamin Netanyahu'? Count uppercase and lowercase."
+        default: "How many times does the letter 'h' appear in 'Chuchichäschtli'?"
       model:
         description: "Ollama model (small ones only, runner is CPU-only)"
         required: true
