@@ -7,7 +7,7 @@ on:
       prompt:
         description: "Prompt to send to the model"
         required: true
-        default: "How many times does the letter 'r' appear in the word 'strawberry'?"
+        default: "How many times does the letter 'n' appear in 'Benjamin Netanyahu'? Count uppercase and lowercase."
 
 # Least privilege: read the repo, call GitHub Models.  
 permissions:
