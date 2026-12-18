@@ -10,4 +10,4 @@ eslint.config.mjs
 .gitignore
 .dockerignore
 Dockerfile
-compose*.yml
+compose*.yaml

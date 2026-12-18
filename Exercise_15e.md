@@ -22,3 +22,25 @@ Least privilege: if the app gets hacked, the attacker only has limited rights in
 
 **Which specific version did you choose and why?**
 `node:22.24.0-slim`. A moving tag can change at any time, while a specific version keeps builds reproducible. Node 22 matches our CI, and `slim` keeps the image small. The downside is that I have to install security updates myself by changing the version.
+
+## Task 2: Docker Hub account and token
+
+**What is the difference between a GitHub Actions variable and a secret?**
+A variable is for non-sensitive settings. It is stored as readable text and can show up in logs. A secret is encrypted, can't be viewed again after saving, and is masked as `***` in logs. The username isn't sensitive, so it is a variable. The token gives access to the account, so it is a secret.
+
+**What do you do if the token is leaked?**
+1. Revoke it on Docker Hub immediately.
+2. Create a new token and update the `DOCKERHUB_TOKEN` secret.
+3. Check Docker Hub for images or tags I didn't push, and replace them if needed.
+4. Find out how it leaked and fix the cause. Deleting it from a file isn't enough, because it stays in the Git history.
+
+## Task 3: Build and push in the workflow
+
+**What does `needs` do? What happens to the `docker` job if a test fails?**
+`needs` makes the `docker` job wait until `quality-checks` has passed. If a test fails, the `docker` job is skipped, so no image is built or pushed.
+
+**Why does the script push only on `push` to `main`, but only build on a pull request?**
+Code in a pull request isn't reviewed or merged yet, so it must not replace the published image. Building it still shows whether the Dockerfile works. After the merge, the code is approved and can be published.
+
+**Why `--password-stdin`?**
+A token passed as a command argument could show up in the process list, shell history or logs. With stdin, it isn't part of the `docker login` command.
